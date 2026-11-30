@@ -301,6 +301,11 @@ copied to the ICMP Extended Echo Reply.
 
 The size of the resulting
 packet MUST NOT exceed the outgoing interface MTU.
+In addition, when creating the request packet, care should be taken
+not to exceed the outgoing interface MTU on the responder, as the
+return packet is the same size and is sent without fragmentation.
+If no response is received to a request with a large data section,
+the user may retry with a smaller data section.
 
 ## Interface Identification Object {#IntIdObj}
 
@@ -757,6 +762,9 @@ Specifically,
 * Moved historical authors to RFC8335 authors section.
 
 ## Changes from draft-int-intarea-rfc8335bis-06
+
+* At the end of {{ExtendedEcho}}, added text about the sender
+  being aware not to exceed the responder's output MTU.
 
 * Removed incorrect assertion about checksum zero being invalid
 
