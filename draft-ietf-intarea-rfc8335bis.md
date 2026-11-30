@@ -540,7 +540,8 @@ following conditions apply:
 * The ICMP Extended Echo Request does not include an ICMP
   Extension Structure.
 
-* The ICMP Extension Structure does not include exactly one
+* The ICMP Extension Structure contains no Extension Objects, or
+  includes more than one
   Interface Identification Object.
 
 * The ICMP Extension Structure checksum is incorrect.
@@ -757,6 +758,10 @@ Specifically,
 ## Changes from draft-int-intarea-rfc8335bis-06
 
 * Removed incorrect assertion about checksum zero being invalid
+
+* Update {{code}} to report malformed when there are zero or more than
+  one Interface Identification Objects, in order to allow different
+  request objects such as {{I-D.ietf-6man-icmpv6-reflection}}
 
 # IANA Considerations {#IANA}
 
