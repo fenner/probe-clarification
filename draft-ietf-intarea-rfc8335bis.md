@@ -636,7 +636,8 @@ Extension Structure.
 
 Specifically,
 
-* Updated {{ICMPEchoFIG}} to reflect the presence of the ICMP Extension Object
+* Updated {{ICMPEchoFIG}} to reflect the presence of the ICMP Extension
+  Structure
   and additional data.
 
 * Updated {{ExtendedEcho}} to mention the ICMP Extension Structure checksum,
@@ -762,6 +763,9 @@ Specifically,
 * Update {{code}} to report malformed when there are zero or more than
   one Interface Identification Objects, in order to allow different
   request objects such as {{I-D.ietf-6man-icmpv6-reflection}}
+
+* Update {{changes}} to refer to "ICMP Extension Structure" instead of
+  "ICMP Extension Object".
 
 # IANA Considerations {#IANA}
 
