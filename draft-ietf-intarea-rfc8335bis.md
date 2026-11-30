@@ -543,7 +543,7 @@ following conditions apply:
 * The ICMP Extension Structure does not include exactly one
   Interface Identification Object.
 
-* The ICMP Extension Structure checksum is 0 or incorrect.
+* The ICMP Extension Structure checksum is incorrect.
 
 * The L-bit is clear and the Interface Identification Object
   identifies the probed interface by name or if-index.
@@ -753,6 +753,10 @@ Specifically,
 ## Changes from draft-int-intarea-rfc8335bis-05
 
 * Moved historical authors to RFC8335 authors section.
+
+## Changes from draft-int-intarea-rfc8335bis-06
+
+* Removed incorrect assertion about checksum zero being invalid
 
 # IANA Considerations {#IANA}
 
