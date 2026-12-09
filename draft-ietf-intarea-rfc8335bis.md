@@ -182,7 +182,7 @@ This document uses the following terms:
 
 {::boilerplate bcp14-tagged}
 
-## A note on this document's use of ICMP Extensions {#dontdothis}
+## A Note on this Document's Use of ICMP Extensions {#dontdothis}
 
 This document defines a unique use of ICMP Extensions {{RFC4884}}.
 Normally, ICMP Extensions are defined to start at a given point and
@@ -190,13 +190,15 @@ continue to the end of the packet.  However, when the extension
 object is an Interface Identification Object as defined in this
 memo, the extension structure (including the checksum) consists only
 of that single ICMP Extension Object.  This is done to maintain
-compatibility with the initial set of implementations of RFC8335,
+compatibility with the initial set of implementations of {{?RFC8335}},
 which behave this way.
+
 The ICMP Extension Structure checksum covers only the Interface
 Identification Object.  Any data following it is not covered by
 this checksum but is covered by the ICMP header checksum, which
 protects the entire ICMP message (see {{security}} for further
 discussion).
+
 New uses of ICMP Extensions, and in fact
 uses of Extended Echo using some object other than the Interface
 Identification Object, SHOULD NOT behave this way.  Uses other than
@@ -282,8 +284,8 @@ defined by this memo. {{I-D.ietf-6man-icmpv6-reflection}} is an example
 of a document which defines a different Extension Object and the corresponding
 behavior.
 
-If the L-bit is set, the Interface Identification Object can identify
-the probed interface by name, index, or address. If the L-bit is clear,
+If the L-bit is set to 1, the Interface Identification Object can identify
+the probed interface by name, index, or address. If the L-bit is clear (i.e., set to 0),
 the Interface Identification Object MUST identify the probed interface
 by address.
 
@@ -359,7 +361,7 @@ Payload fields are defined as follows:
   Address field. (The Address field contains significant bytes and
   padding bytes.)
 
-* Reserved: This field MUST be set to 0 and ignored upon
+* Reserved: This field MUST be set to 0 and MUST be ignored upon
   receipt.
 
 * Address: This variable-length field represents a unicast address
@@ -420,23 +422,23 @@ ICMP fields:
   invoking Extended Echo Request packet.
 
 * State: If Code is not equal to 0, this field MUST be set to 0
-  and ignored upon receipt. Likewise, if the probed interface resides
+  and MUST be ignored upon receipt. Likewise, if the probed interface resides
   upon the proxy node, this field MUST be set to 0 and ignored upon
   receipt. Otherwise, this field reflects the state of the ARP table
   or Neighbor Cache entry associated with the probed interface. Values
   are (0) Reserved, (1) Incomplete, (2) Reachable, (3) Stale, (4) Delay,
   (5) Probe, and (6) Failed.
 
-* Res: This field MUST be set to 0 and ignored upon receipt.
+* Res: This field MUST be set to 0 and MUST be ignored upon receipt.
 
-* A (Active): The A-bit is set if the Code is equal to 0, the
+* A (Active): The A-bit is set to 1 if the Code is equal to 0, the
   probed interface resides on the proxy node, and the probed interface
   is active. Otherwise, the A-bit is clear.
 
-* 4 (IPv4): The 4-bit is set if the A-bit is also set and IPv4 is
+* 4 (IPv4): The 4-bit is set to 1 if the A-bit is also set to 1 and IPv4 is
   running on the probed interface. Otherwise, the 4-bit is clear.
 
-* 6 (IPv6): The 6-bit is set if the A-bit is also set and IPv6 is
+* 6 (IPv6): The 6-bit is set t0 1 if the A-bit is also set to 1 and IPv6 is
   running on the probed interface. Otherwise, the 6-bit is clear.
 
 
@@ -639,7 +641,7 @@ extra data beyond the ICMP Extension Structure, that data is
 echoed in the response packet, and checksum handling in the ICMP
 Extension Structure.
 
-Specifically,
+Specifically, the following changes are made:
 
 * Updated {{ICMPEchoFIG}} to reflect the presence of the ICMP Extension
   Structure
@@ -777,81 +779,7 @@ Specifically,
 
 # IANA Considerations {#IANA}
 
-IANA is requested to update the references for the below
-actions from {{RFC8335}} to refer to this document.
-
-IANA has performed the following actions:
-
-*  Added the following to the "ICMP Type Numbers" registry:
-
-          42 Extended Echo Request
-
-   Added the following to the "Type 42 - Extended Echo Request"
-   subregistry:
-
-          (0) No Error
-
-*  Added the following to the "ICMPv6 'type' Numbers" registry:
-
-          160 Extended Echo Request
-
-          As ICMPv6 distinguishes between informational and error
-          messages, and this is an informational message, the value has
-          been assigned from the range 128-255.
-
-   Added the following to the "Type 160 - Extended Echo Request"
-   subregistry:
-
-          (0) No Error
-
-*  Added the following to the "ICMP Type Numbers" registry:
-
-          43 Extended Echo Reply
-
-   Added the following to the "Type 43 - Extended Echo Reply"
-   subregistry:
-
-          (0) No Error
-          (1) Malformed Query
-          (2) No Such Interface
-          (3) No Such Table Entry
-          (4) Multiple Interfaces Satisfy Query
-
-*  Added the following to the "ICMPv6 'type' Numbers" registry:
-
-          161 Extended Echo Reply
-
-          As ICMPv6 distinguishes between informational and error
-          messages, and this is an informational message, the value has
-          been assigned from the range 128-255.
-
-   Added the following to the "Type 161 - Extended Echo Reply"
-   subregistry:
-
-          (0) No Error
-          (1) Malformed Query
-          (2) No Such Interface
-          (3) No Such Table Entry
-          (4) Multiple Interfaces Satisfy Query
-
-*  Added the following to the "ICMP Extension Object Classes and
-   Class Sub-types" registry:
-
-          (3) Interface Identification Object
-
-   Added the following C-types to the "Sub-types - Class 3 -
-   Interface Identification Object" subregistry:
-
-          (0) Reserved
-          (1) Identifies Interface by Name
-          (2) Identifies Interface by Index
-          (3) Identifies Interface by Address
-
-   C-Type values are assigned on a First Come First Serve (FCFS)
-   basis with a range of 0-255.
-
-All codes mentioned above are assigned on an FCFS basis with a range
-of 0-255.
+IANA is requested to update the references in the "Internet Control Message Protocol (ICMP) Parameters" and "Internet Control Message Protocol version 6 (ICMPv6) Parameters" registry group to refer to this document instead of {{RFC8335}}.
 
 # Manageability Considerations {#manageability}
 
