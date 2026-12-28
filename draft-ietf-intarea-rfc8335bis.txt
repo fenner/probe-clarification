@@ -7,7 +7,7 @@ Internet-Draft                                                 R. Thomas
 Obsoletes: 8335 (if approved)                            Arista Networks
 Updates: 4884 (if approved)                                    C. Lenart
 Intended status: Standards Track                                 Verizon
-Expires: 3 June 2027                                    30 November 2026
+Expires: 1 July 2027                                    28 December 2026
 
 
                 PROBE: A Utility for Probing Interfaces
@@ -57,7 +57,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 1 July 2027.
 
 Copyright Notice
 
@@ -100,7 +100,7 @@ Table of Contents
      8.9.  Changes from draft-int-intarea-rfc8335bis-05
      8.10. Changes from draft-int-intarea-rfc8335bis-06
    9.  IANA Considerations
-   10. Manageability Considerations
+   10. Operational Considerations
      10.1.  Control of Function and Policy
      10.2.  Monitoring and Verifying Operation
      10.3.  Deployment and Backward Compatibility
@@ -723,8 +723,8 @@ Table of Contents
 
    *  Added IP address and interface index considerations to Section 11
 
-   *  Add new Section 10 (Manageability Considerations) immediately
-      before Section 11, per RFC 5706 Section 4.3 guidance.
+   *  Add new Section 10 (Operational Considerations) immediately before
+      Section 11, per draft-ietf-opsawg-rfc5706bis guidance.
 
    *  Add to Section 11 details of Amplification risk, Covert channel
       potential, On-path attacker modification, ICMP header checksum
@@ -738,7 +738,7 @@ Table of Contents
 
 8.7.  Changes from draft-int-intarea-rfc8335bis-03
 
-   *  Manageability Considerations:
+   *  Operational Considerations:
 
       -  Don't duplicate the configuration items from the security
          considerations section
@@ -867,10 +867,10 @@ Table of Contents
    All codes mentioned above are assigned on an FCFS basis with a range
    of 0-255.
 
-10.  Manageability Considerations
+10.  Operational Considerations
 
-   This section discusses manageability aspects of PROBE.  PROBE is an
-   on-demand diagnostic tool analogous to PING.  It does not run
+   This section discusses operational aspects of PROBE.  PROBE is an on-
+   demand diagnostic tool analogous to PING.  It does not run
    autonomously, does not maintain persistent protocol state, and does
    not require a formal information model or data-model definition.  The
    subsections below address the aspects of [RFC5706] that are
@@ -888,7 +888,7 @@ Table of Contents
    Request.
 
    No MIB module or YANG data model is defined for these parameters.  A
-   YANG model may be defined in a separate document in the future.
+   YANG data model may be defined in a separate document in the future.
 
 10.2.  Monitoring and Verifying Operation
 
