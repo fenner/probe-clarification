@@ -711,8 +711,8 @@ Specifically,
 
 * Added IP address and interface index considerations to {{security}}
 
-* Add new {{manageability}} (Manageability Considerations) immediately
-  before {{security}}, per RFC 5706 Section 4.3 guidance.
+* Add new {{manageability}} (Operational Considerations) immediately
+  before {{security}}, per draft-ietf-opsawg-rfc5706bis guidance.
 
 * Add to {{security}} details of Amplification risk, Covert channel potential,
   On-path attacker modification, ICMP header checksum scope.
@@ -725,7 +725,7 @@ Specifically,
 
 ## Changes from draft-int-intarea-rfc8335bis-03
 
-* Manageability Considerations:
+* Operational Considerations:
 
   * Don't duplicate the configuration items from the security
     considerations section
@@ -853,9 +853,9 @@ IANA has performed the following actions:
 All codes mentioned above are assigned on an FCFS basis with a range
 of 0-255.
 
-# Manageability Considerations {#manageability}
+# Operational Considerations {#manageability}
 
-This section discusses manageability aspects of PROBE.
+This section discusses operational aspects of PROBE.
 PROBE is an on-demand diagnostic tool analogous to PING.
 It does not run autonomously, does not maintain
 persistent protocol state, and does not require a formal
@@ -875,7 +875,7 @@ configure authorized source prefixes before a node will respond
 to any Extended Echo Request.
 
 No MIB module or YANG data model is defined for these parameters.
-A YANG model may be defined in a separate document in the future.
+A YANG data model may be defined in a separate document in the future.
 
 ## Monitoring and Verifying Operation
 
